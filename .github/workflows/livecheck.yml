@@ -26,8 +26,8 @@ jobs:
         run: |
           set -euo pipefail
           brew update &> /dev/null
+          brew trust --tap "$REPO"
           brew tap "$REPO"
-          brew trust "$REPO"
 
           brew livecheck --tap "$REPO" --json --newer-only > livecheck.json
 
