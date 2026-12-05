@@ -8,7 +8,6 @@ See each package’s license field and the upstream tarball for license details.
 ## Formulae
 
 - [`ProperTree`](https://github.com/corpnewt/ProperTree)
-- [`battery`](https://github.com/actuallymentor/battery) (only the CLI)
 - [`dark-notify`](https://github.com/cormacrelf/dark-notify)
 - [`go-pinyin`](https://github.com/twio142/go-pinyin)
 - [`rime-ls`](https://github.com/wlh320/rime-ls)
