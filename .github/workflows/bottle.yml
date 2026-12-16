@@ -100,6 +100,10 @@ jobs:
 
           ROOT_URL="https://github.com/$REPO/releases/download/$FORMULA-v$VERSION"
           brew test-bot --skip-setup --testing-formulae "$REPO/$FORMULA"
+          if ! brew list --versions "$REPO/$FORMULA" >/dev/null; then
+            echo "::notice::$FORMULA was skipped on ${{ matrix.os }}, so no bottle is built"
+            exit 0
+          fi
           brew bottle --json --root-url="$ROOT_URL" "$REPO/$FORMULA"
 
           TARBALL=$(ls -- *.bottle*.tar.gz)
