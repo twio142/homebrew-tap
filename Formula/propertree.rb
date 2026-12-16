@@ -18,7 +18,8 @@ class Propertree < Formula
       latest_commit_hash = href&.split("/")&.last
       next if latest_commit_date.blank? || latest_commit_hash.blank?
 
-      "#{Date.parse(latest_commit_date).strftime("%y.%m.%d")}-#{latest_commit_hash[0..7]}"
+      date = Date.parse(latest_commit_date).strftime("%y.%m.%d")
+      "#{date}-#{latest_commit_hash[0..7]}"
     end
     regex(/\d{2}\.\d{2}\.\d{2}-[0-9a-f]{8}/i)
   end
